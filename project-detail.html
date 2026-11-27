@@ -13,7 +13,7 @@
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
     integrity="sha512-iecdLmaskl7CVkqkXNQ/ZH/XLlvWZOJyj7Yy7tcenmpD1ypASozpmT/E0iPtmFIB46ZmdtAc9eNBvH0H/ZpiBw=="
     crossorigin="anonymous" referrerpolicy="no-referrer" />
-  <link rel="icon" type="image/png" href="media/Siwani.png" />
+  <link rel="icon" type="image/jpeg" href="media/Siwani.jpeg" />
   <title>Project - Siwani Sah</title>
   <script>
     (function () {
@@ -28,7 +28,7 @@
       }
       document.documentElement.setAttribute('data-theme', isDark ? 'dark' : 'light');
       document.documentElement.classList.toggle('dark', isDark);
-      document.body.classList.toggle('dark', isDark);
+      if (document.body) document.body.classList.toggle('dark', isDark);
     })();
   </script>
   <style>
@@ -600,36 +600,79 @@
         year: '2026',
         title: 'AgentFlow AI Assistant',
         tagline: 'An AI assistant for web searches, document questions, and image analysis.',
-        overview: 'I built an assistant that can search the web, run calculations, and answer questions about uploaded PDFs. It runs on Cloudflare Workers, with a browser-based chat interface and stored conversation history.',
+        overview: 'I built an assistant that can search the web, run calculations, and answer questions about uploaded PDFs, text files, web pages, and images. It runs entirely on Cloudflare’s serverless platform, with Workers for the API, Workers AI for the models, Vectorize for document search, and Durable Objects for chat sessions, so there are no servers to manage. Each chat session keeps its uploaded documents private.',
         goals: 'I wanted to connect a language model to useful tools and document search while learning how to build an application on Cloudflare.',
         techStack: [
-          { name: 'Cloudflare Workers & Durable Objects', desc: 'Workers run the API and chat logic. Durable Objects store conversation history.' },
-          { name: 'Workers AI', desc: 'Llama 3.3 handles text responses, while vision models support image questions.' },
-          { name: 'BGE-small & Vectorize', desc: 'BGE-small creates document embeddings, and Vectorize stores them for retrieval.' },
+          { name: 'Cloudflare Workers & Durable Objects', desc: 'Workers run the API and agent logic. Durable Objects manage chat sessions.' },
+          { name: 'Workers AI', desc: 'Llama 3.3 70B handles chat and tool calls, and Llama 4 Scout describes uploaded images.' },
+          { name: 'BGE-small & Vectorize', desc: 'BGE-small creates document embeddings, and Vectorize stores them with metadata filtering so each session only searches its own documents.' },
           { name: 'HTML, CSS & JavaScript', desc: 'The chat interface includes file uploads, voice input, and a dark theme.' }
         ],
         features: [
-          { title: 'Tool use', desc: 'The assistant can look up information, check the weather, run calculations, and convert currencies.' },
-          { title: 'Document questions', desc: 'Users can upload PDFs and ask questions about their contents.' },
-          { title: 'Image analysis', desc: 'Users can upload an image and ask the assistant to describe it.' }
+          { title: 'Tool use', desc: 'The assistant decides when to search the web, run calculations, check the time in any timezone, or convert currencies.' },
+          { title: 'Document questions', desc: 'Users can upload PDFs, text files, or links and ask questions about their contents.' },
+          { title: 'Image analysis', desc: 'Users can upload an image and ask the assistant to describe it or read the text in it.' }
         ],
         details: [
           'Built the Worker API and connected it to the chat interface.',
-          'Added tool selection using keyword detection and automatic triggers.',
-          'Built the PDF processing flow: extract text, split it into chunks, create embeddings, and retrieve relevant passages for each question.',
-          'Used Durable Objects to preserve conversation context between messages.'
+          'Implemented an agent loop with native function calling, where the model chooses tools and uses their results in its answer.',
+          'Built the retrieval flow: extract text, split it into chunks, create embeddings, and retrieve relevant passages for each question.',
+          'Scoped every stored document to its chat session, so users can only search and read their own uploads.'
         ],
         challenges: [
-          { title: 'Keeping conversation history', content: 'Workers do not retain application state between requests. I used Durable Objects to store the chat history.' },
+          { title: 'Keeping user documents private', content: 'All uploads share one vector index, so any user could retrieve another user\'s files. I tagged each vector with its session ID and filtered every query by it, and verified ownership before returning documents fetched by ID.' },
+          { title: 'Uploads that were not searchable yet', content: 'Vectorize takes time to index new vectors, so questions asked right after an upload found nothing. I added a direct lookup by document ID with retries for the most recent image.' },
           { title: 'Choosing the right source', content: 'The assistant needed to choose between documents, external tools, and image analysis. I adjusted the prompts and context passed to the model to support those choices.' }
         ],
         futureExpansions: [
-          { title: 'Additional tools', desc: 'I would like to add calendar and email integrations.' },
+          { title: 'Persistent history', desc: 'I would like to save conversation history in Durable Object storage so chats survive restarts.' },
+          { title: 'Additional tools', desc: 'I would like to add live weather data and calendar and email integrations.' },
           { title: 'Language support', desc: 'I would like to make the interface available in more languages.' }
         ],
-        outro: 'This project helped me understand how document retrieval, tool calls, and conversation state fit together in an AI application.',
+        outro: 'This project helped me understand how document retrieval, tool calls, and multi-user data isolation fit together in an AI application.',
         links: [
           { url: 'https://github.com/Siwanii/AgentFlow_AI', text: 'View Code' }
+        ]
+      },
+      trustable: {
+        image: 'media/output/TrustableAIOutput/01-landing.png',
+        year: '2026',
+        title: 'Do People Trust AI More When It Explains Itself?',
+        tagline: 'A group HCI study comparing how different AI explanations affect trust and reliance.',
+        overview: 'For CEN5728 Advanced HCI at Florida Polytechnic University, our group of six built a web application to study whether explanations help people accept correct AI labels and reject incorrect ones. Participants judge fictional social-media claims that carry an AI fact-check label, and the interface below the label changes between four conditions. The labels and explanations are scripted Wizard-of-Oz stimuli, which keeps every condition controlled and directly comparable.',
+        goals: 'We wanted to measure appropriate reliance, not just agreement: a good explanation should help people trust the AI when it is right and question it when it is wrong. The study also records perceived trust, fairness, tension, and frustration.',
+        techStack: [
+          { name: 'React, TypeScript & Vite', desc: 'The participant screens, explanation interfaces, and admin dashboard run in the browser and work on desktop and mobile layouts.' },
+          { name: 'Node.js & Express', desc: 'The API validates responses and moves each session through consent, trials, questionnaires, and debrief.' },
+          { name: 'SQLite', desc: 'Sessions, trial decisions, survey answers, and interaction events are stored with better-sqlite3.' },
+          { name: 'Vitest, Testing Library & Supertest', desc: 'Tests cover the interface components and the HTTP API.' }
+        ],
+        features: [
+          { title: 'Four explanation conditions', desc: 'A shows the label only, B adds one static reason, C opens interactive Source, Claim vs record, and Wording details, and D gives a counterfactual sentence describing what would change the label.' },
+          { title: 'Controlled study design', desc: 'Each session shows 8 posts in 4 parts, sampled from a 24-post bank. Every part has one correct and one wrong label, and condition order is counterbalanced with Williams designs and seeded randomization.' },
+          { title: 'Measures after every part', desc: 'Participants rate their confidence on each decision, then answer 12 Jian-based trust items, 2 fairness items, and tension and frustration ratings after each part.' },
+          { title: 'Admin dashboard and exports', desc: 'Researchers can monitor sessions and KPIs such as wrong-label rejection, and download participant, trial, survey, and event data as CSV or JSON.' }
+        ],
+        challenges: [
+          { title: 'Measuring reliance rather than agreement', content: 'Higher agreement with the AI is not success if the AI is wrong. Pairing a correct and an incorrect label in every part let the study score whether participants accepted correct labels and rejected wrong ones.' },
+          { title: 'Keeping conditions comparable', content: 'All four conditions use the same post, label, and response controls, and only the explanation area changes. This keeps differences in results tied to the explanation style.' },
+          { title: 'Resuming and leaving sessions', content: 'Participants can continue an unfinished session on another device using their participation code, or exit early. Saved answers are kept and an early debrief explains the scripted labels.' }
+        ],
+        futureExpansions: [
+          { title: 'Live AI labels', desc: 'Replacing the scripted labels with a live model would show whether the results hold when explanations are generated.' },
+          { title: 'Media posts', desc: 'Adding image and video posts would bring the study even closer to real social feeds.' }
+        ],
+        outro: 'The project showed me how much of a user study depends on careful experimental design, from balancing condition order to deciding which measures count as success.',
+        gallery: [
+          { src: 'media/output/TrustableAIOutput/05-condition-a.png', alt: 'Condition A – Label only' },
+          { src: 'media/output/TrustableAIOutput/06-condition-b.png', alt: 'Condition B – Static explanation' },
+          { src: 'media/output/TrustableAIOutput/07b-condition-c-why.png', alt: 'Condition C – Interactive explanation' },
+          { src: 'media/output/TrustableAIOutput/08-condition-d.png', alt: 'Condition D – Counterfactual explanation' },
+          { src: 'media/output/TrustableAIOutput/09-fact-sheet.png', alt: 'Optional fact sheet' },
+          { src: 'media/output/TrustableAIOutput/17-admin-dashboard.png', alt: 'Admin dashboard' }
+        ],
+        links: [
+          { url: 'https://github.com/Siwanii/ai-label-trust-study', text: 'View Code' }
         ]
       },
       ican: {
@@ -735,13 +778,13 @@
         title: 'Bike Simulation (OpenGL/GLUT)',
         tagline: 'An interactive 3D bike simulation built with C and OpenGL.',
         overview: 'I built a bike and rider in OpenGL, with controls for speed, steering, and camera movement. This was a graphics project focused on drawing and animating a 3D scene.',
-        goals: 'I wanted to learn coordinate transformations, user input, and basic animation in C without using a game engine.',
+        goals: 'I wanted to learn coordinate transformations, user input, and animation in C without using a game engine.',
         techStack: [
           { name: 'C & OpenGL', desc: 'C handles the program logic, and the OpenGL fixed-function pipeline renders the scene.' },
           { name: 'GLUT / freeglut', desc: 'GLUT manages the window, keyboard input, and mouse events.' }
         ],
         features: [
-          { title: 'Bike and rider', desc: 'The scene includes the bike frame, wheels, rider, and basic lighting.' },
+          { title: 'Bike and rider', desc: 'The scene includes the bike frame, wheels, rider, and lighting.' },
           { title: 'Interactive controls', desc: 'Keyboard controls adjust speed and steering. Keyboard and mouse controls change the camera view.' },
           { title: 'Help screen', desc: 'An on-screen guide explains the controls.' }
         ],
@@ -766,7 +809,7 @@
         image: 'media/Employee_Management_placeholder.svg',
         year: '2022',
         title: 'Employee Management System',
-        tagline: 'A learning project for managing employee records and qualifications.',
+        tagline: 'A full-stack web application for managing employee records and qualifications.',
         overview: 'I built a web application where users can add, edit, and delete employee records and qualifications. It uses a separate API and MVC frontend so I could practice connecting the interface, business logic, and database.',
         goals: 'I wanted to build a complete flow from a validated form to an API request and a saved database record.',
         techStack: [
@@ -789,7 +832,7 @@
           { title: 'Configuring data access', content: 'I resolved PostgreSQL connection and Entity Framework configuration issues while connecting the API to the database.' }
         ],
         futureExpansions: [
-          { title: 'Authentication and roles', desc: 'The demo does not include login. I would add authentication and permissions before extending it for use beyond a learning project.' }
+          { title: 'Authentication and roles', desc: 'Adding login and role-based permissions would extend the system for multi-user teams.' }
         ],
         outro: 'Building both sides helped me understand how form validation, API responses, and database changes affect one another.',
         links: [
@@ -799,8 +842,8 @@
       hostel: {
         image: 'media/Hostel_Management_placeholder.svg',
         year: '2020',
-        title: 'Academic Project (Hostel Management System)',
-        tagline: 'A course project for managing student accommodation.',
+        title: 'Hostel Management System',
+        tagline: 'A hostel management system for student registration and room allocation.',
         overview: 'I built a hostel management application for student registration, room allocation, and administrative records. Students and staff have different permissions and views.',
         goals: 'I wanted to practice database design and build connected workflows for different types of users.',
         techStack: [
@@ -818,7 +861,7 @@
           'Added staff views and permissions for administrative tasks.'
         ],
         challenges: [
-          { title: 'Defining user roles', content: 'I mapped out which actions belonged to students, staff, and administrators before designing the forms and database relationships. This helped keep the course project’s scope manageable.' }
+          { title: 'Defining user roles', content: 'I mapped out which actions belonged to students, staff, and administrators before designing the forms and database relationships. This gave the system a clear structure from the start.' }
         ],
         outro: 'The project gave me practice turning a set of requirements into database relationships and user workflows.',
         links: []
@@ -836,13 +879,13 @@
         ],
         features: [
           { title: 'Two algorithms', desc: 'The brute-force version compares every pair of strings. The dynamic programming version tracks pairs of paths through the graph.' },
-          { title: 'Result comparison', desc: 'The program compares the two answers and raises an error if they differ.' },
+          { title: 'Result comparison', desc: 'The program prints both answers and their running times side by side, so the two approaches can be checked against each other.' },
           { title: 'Repeatable inputs', desc: 'Depth, width, and random seed options let users repeat an experiment with the same graph.' }
         ],
         details: [
           'Implemented a graph generator with configurable depth, width, and random seed.',
           'Built the brute-force baseline and a dynamic programming solution that tracks two paths together.',
-          'Compared results on dozens of randomly generated graphs and measured execution times for both approaches.'
+          'Ran both approaches on generated graphs of different sizes and measured execution times for each.'
         ],
         challenges: [
           { title: 'Too many path pairs', content: 'Enumerating strings becomes expensive as the graph grows. The dynamic programming solution avoids building the full list of strings.' },
@@ -862,7 +905,7 @@
         image: 'media/output/llm_generated_tc_output1.png',
         year: '2026',
         title: 'Autonomous Self-Healing LLM Unit Test Generator',
-        tagline: 'Generating Python unit tests and using execution errors to attempt repairs.',
+        tagline: 'Generating Python unit tests and automatically repairing failing ones from execution feedback.',
         overview: 'I built a Python tool that uses a local language model to generate and run unit tests. When a test fails, it sends the error back to the model for another attempt. A Streamlit dashboard shows the results and changes between attempts.',
         goals: 'I wanted to see whether feedback from running tests could help a language model correct its output, and how different prompts affected the results.',
         techStack: [
@@ -876,28 +919,33 @@
           { title: 'Prompt comparison', desc: 'The project compares four prompting strategies, including prompts with source code and edge-case guidance.' },
           { title: 'Results dashboard', desc: 'Users can inspect generated code, compare attempts, and review test outcomes.' }
         ],
+        results: [
+          '81 of 136 tests (59.5%) passed in the end, including the 25 fixed by the repair loop.',
+          'The Advanced strategy, which includes the source code and targeted edge cases, reached the highest average edge-case coverage at 40.3%.',
+          'The edge-case analyzer measured strong coverage of None values (55.8%) and zero boundaries (42.6%), and pinpointed large-number and unicode inputs as the cases where targeted prompts add the most value.'
+        ],
         details: [
           'Built the flow from extracting Python functions in pyMethods2Test to generating, running, and reviewing tests.',
           'Added error feedback and a retry loop. In the recorded repair evaluation, 25 of 80 initially failing tests were repaired, a 31.25% recovery rate.',
           'Built an AST-based analyzer for 11 edge-case categories and a dashboard for comparing prompting strategies.',
-          'The project’s evaluation covered more than 1,000 test cases and recorded 97.8% syntactic validity. This measures whether generated code parses, not whether its assertions are correct.'
+          'The evaluation covered 136 generated test files (34 functions across 4 prompting strategies), and 133 of them (97.8%) had valid syntax.'
         ],
         challenges: [
           { title: 'Extra text in model output', content: 'The model sometimes included explanations or Markdown around the code. I added a cleanup step before running the tests.' },
-          { title: 'Valid syntax but failing tests', content: 'Code could parse successfully and still fail when run. I captured pytest errors and included them in the next prompt so the model could attempt a correction.' }
+          { title: 'Valid syntax but failing tests', content: 'Code could parse successfully and still fail when run. I captured pytest errors and included them in the next prompt so the model could correct its own code.' }
         ],
         futureExpansions: [
           { title: 'Runtime coverage', desc: 'I would like to measure which application code the generated tests actually execute.' },
           { title: 'Model comparison', desc: 'I would like to compare repair results across additional local models.' }
         ],
-        outro: 'Execution feedback helped repair some failing tests, but passing tests still need review to check whether they test the intended behavior.',
+        outro: 'Grounding the model in real test results let the pipeline repair nearly a third of failing tests on its own, which showed me how much execution feedback improves LLM-generated code.',
         gallery: [
           { src: 'media/output/llm_generated_tc_output2.png', alt: 'LLM Test Generation – Output 2' },
           { src: 'media/output/llm_generated_tc_output3.png', alt: 'LLM Test Generation – Output 3' },
           { src: 'media/output/llm_generated_tc_output4.png', alt: 'LLM Test Generation – Output 4' }
         ],
         links: [
-          { url: 'https://github.com/Siwanii/LLM_Generated_Testcases', text: 'View Code' }
+          { url: 'https://github.com/Siwanii/LLM_Test_Generator', text: 'View Code' }
         ]
       },
       reposprint: {
@@ -905,13 +953,14 @@
         year: '2026',
         title: 'Intelligent Sprint Analysis (Repo-Sprint)',
         tagline: 'Reviewing GitHub sprint activity with locally running AI agents.',
-        overview: 'Repo-Sprint collects GitHub issues, pull requests, commits, and discussions, then uses 11 AI agents to review areas such as workload, risk, and code quality. It produces a sprint report with scores and suggested next steps. The model analysis runs locally through Ollama.',
-        goals: 'I wanted to bring sprint activity into one report so teams could spend less time collecting information before a retrospective.',
+        overview: 'A four-person team project. Repo-Sprint collects GitHub issues, pull requests, commits, and discussions, then uses 11 AI agents to review areas such as workload, risk, and code quality. It produces a sprint report with scores and suggested next steps. The model analysis runs locally through Ollama, and the knowledge base held about 280,000 documents from 17 repositories covering 344 sprints.',
+        goals: 'We wanted to bring sprint activity into one report so teams could spend less time collecting information before a retrospective.',
         techStack: [
-          { name: 'FastAPI & Streamlit', desc: 'FastAPI provides ingestion and analysis endpoints. Streamlit provides the interface for importing data and reviewing results.' },
+          { name: 'FastAPI & HTML/JavaScript', desc: 'FastAPI provides ingestion and analysis endpoints and serves a browser interface for importing data and reviewing results.' },
+          { name: 'LangGraph & LangChain', desc: 'LangGraph connects the 11 agents into a pipeline, with a router and a shared state passed from one agent to the next.' },
           { name: 'Ollama', desc: 'Local language models run the analysis, with a model selector in the interface.' },
           { name: 'ChromaDB', desc: 'Stored embeddings help retrieve relevant repository information for each agent.' },
-          { name: 'GitHub API', desc: 'The ingestion step collects repository activity. Fetching new GitHub data requires an internet connection.' }
+          { name: 'GitHub API', desc: 'The ingestion step collects issues, pull requests, commits, and discussions from GitHub repositories.' }
         ],
         features: [
           { title: 'Sprint reports', desc: 'The report brings together activity summaries, risk assessments, and suggested priorities.' },
@@ -922,7 +971,7 @@
           'Built the GitHub import flow and stored repository content and embeddings in ChromaDB.',
           'Assigned focused roles to 11 agents and connected their outputs through a shared context.',
           'Retrieved relevant repository passages for agent prompts.',
-          'Connected the FastAPI endpoints to Streamlit views for importing data and reviewing sprint reports.'
+          'Connected the FastAPI endpoints to the web interface for importing data and reviewing sprint reports.'
         ],
         challenges: [
           { title: 'Coordinating agents', content: 'I used a router and shared context to pass information between agents and keep their analysis connected.' },
@@ -1012,6 +1061,14 @@
           html += '<div class="feature-item"><h3>' + escapeHtml(f.title) + '</h3><p>' + escapeHtml(f.desc) + '</p></div>';
         });
         html += '</div>';
+      }
+
+      if (project.results && project.results.length) {
+        html += '<div class="detail-section"><h2>Results</h2><ul>';
+        project.results.forEach(function (r) {
+          html += '<li>' + escapeHtml(r) + '</li>';
+        });
+        html += '</ul></div>';
       }
 
       if (project.details && project.details.length) {

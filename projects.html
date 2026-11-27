@@ -18,7 +18,7 @@
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
     integrity="sha512-iecdLmaskl7CVkqkXNQ/ZH/XLlvWZOJyj7Yy7tcenmpD1ypASozpmT/E0iPtmFIB46ZmdtAc9eNBvH0H/ZpiBw=="
     crossorigin="anonymous" referrerpolicy="no-referrer" />
-  <link rel="icon" type="image/png" href="media/Siwani.png" />
+  <link rel="icon" type="image/jpeg" href="media/Siwani.jpeg" />
   <title>All Projects - Siwani Sah</title>
   <script>
     /* Initialize theme immediately to prevent flash */
@@ -55,11 +55,11 @@
       if (isDark) {
         document.documentElement.setAttribute('data-theme', 'dark');
         document.documentElement.classList.add('dark');
-        document.body.classList.add('dark');
+        if (document.body) document.body.classList.add('dark');
       } else {
         document.documentElement.setAttribute('data-theme', 'light');
         document.documentElement.classList.remove('dark');
-        document.body.classList.remove('dark');
+        if (document.body) document.body.classList.remove('dark');
       }
     })();
   </script>
@@ -830,19 +830,17 @@
       <!-- Projects Grid -->
       <div class="projects-grid-container">
         <div class="projects-grid">
-          <!-- Project 1: Repo-Sprint -->
-          <div class="project-card" onclick="window.location.href='project-detail.html?id=reposprint'">
+          <!-- Project 1: AI Code Review Research (paper in preparation) -->
+          <div class="project-card" style="cursor: default;">
             <div class="project-image-wrapper"
-              onclick="event.stopPropagation(); openImageLightbox('media/output/RepoSprintOutput/output1.png', 'Intelligent Sprint Analysis (Repo-Sprint)');">
-              <img src="media/output/RepoSprintOutput/output1.png" alt="Intelligent Sprint Analysis (Repo-Sprint)"
+              onclick="event.stopPropagation(); openImageLightbox('media/AI_Code_Review_Research_placeholder.svg', 'AI Code Review with Complementary LLM Reviewers');">
+              <img src="media/AI_Code_Review_Research_placeholder.svg" alt="AI Code Review with Complementary LLM Reviewers"
                 class="project-image">
             </div>
-            <div class="project-year">2026</div>
-            <h3 class="project-title">Intelligent Sprint Analysis (Repo-Sprint)</h3>
-            <p class="project-summary">A tool that collects GitHub activity and uses 11 local AI agents to review sprint progress, identify risks, and suggest next steps.</p>
-            <a href="project-detail.html?id=reposprint" class="project-read-more">
-              Read more →
-            </a>
+            <div class="project-year">2025 – Present · Graduate Research</div>
+            <h3 class="project-title">AI Code Review with Complementary LLM Reviewers</h3>
+            <p class="project-summary">Researching whether pairing language models that make different kinds of mistakes, combined with test execution in Docker, can detect bugs more reliably than a single model. Evaluated on real-world Python issues from SWE-bench Verified.</p>
+            <span class="project-read-more">Paper in preparation</span>
           </div>
 
           <!-- Project 2: LLM Generated Testcases -->
@@ -854,27 +852,57 @@
             </div>
             <div class="project-year">2026</div>
             <h3 class="project-title">Autonomous Self-Healing LLM Unit Test Generator</h3>
-            <p class="project-summary">A Python tool that generates unit tests with a local language model, runs them, and uses error messages to attempt fixes when tests fail.</p>
+            <p class="project-summary">A Python tool that generates unit tests with a local language model, runs them, and automatically repairs failing tests using error feedback.</p>
             <a href="project-detail.html?id=llmtest" class="project-read-more">
               Read more →
             </a>
           </div>
 
-          <!-- Project 3: AgentFlow AI Assistant Project -->
+          <!-- Project 3: AgentFlow AI Assistant -->
           <div class="project-card" onclick="window.location.href='project-detail.html?id=agentflow'">
             <div class="project-image-wrapper"
               onclick="event.stopPropagation(); openImageLightbox('media/AgentFlow_AI_Snap.png', 'AgentFlow AI Assistant');">
               <img src="media/AgentFlow_AI_Snap.png" alt="AgentFlow AI Assistant" class="project-image">
             </div>
             <div class="project-year">2026</div>
-            <h3 class="project-title">AgentFlow AI Assistant Project</h3>
-            <p class="project-summary">An AI assistant that searches the web, answers questions about uploaded PDFs, and describes images using models hosted on Cloudflare.</p>
+            <h3 class="project-title">AgentFlow AI Assistant</h3>
+            <p class="project-summary">An AI assistant that searches the web and answers questions about uploaded documents and images, running entirely on Cloudflare (Workers, Workers AI, Vectorize, and Durable Objects).</p>
             <a href="project-detail.html?id=agentflow" class="project-read-more">
               Read more →
             </a>
           </div>
 
-          <!-- Project 4: Algo Project -->
+          <!-- Project 4: Repo-Sprint -->
+          <div class="project-card" onclick="window.location.href='project-detail.html?id=reposprint'">
+            <div class="project-image-wrapper"
+              onclick="event.stopPropagation(); openImageLightbox('media/output/RepoSprintOutput/output1.png', 'Intelligent Sprint Analysis (Repo-Sprint)');">
+              <img src="media/output/RepoSprintOutput/output1.png" alt="Intelligent Sprint Analysis (Repo-Sprint)"
+                class="project-image">
+            </div>
+            <div class="project-year">2026</div>
+            <h3 class="project-title">Intelligent Sprint Analysis (Repo-Sprint)</h3>
+            <p class="project-summary">A team project: a tool that collects GitHub activity and uses 11 local AI agents to review sprint progress, identify risks, and suggest next steps.</p>
+            <a href="project-detail.html?id=reposprint" class="project-read-more">
+              Read more →
+            </a>
+          </div>
+
+          <!-- Project 5: Trustable AI (Explainable AI Trust Study) -->
+          <div class="project-card" onclick="window.location.href='project-detail.html?id=trustable'">
+            <div class="project-image-wrapper"
+              onclick="event.stopPropagation(); openImageLightbox('media/output/TrustableAIOutput/01-landing.png', 'Do People Trust AI More When It Explains Itself?');">
+              <img src="media/output/TrustableAIOutput/01-landing.png" alt="Do People Trust AI More When It Explains Itself?"
+                class="project-image">
+            </div>
+            <div class="project-year">2026</div>
+            <h3 class="project-title">Do People Trust AI More When It Explains Itself?</h3>
+            <p class="project-summary">A group HCI study app comparing four ways of explaining AI fact-check labels, and how each affects trust and reliance.</p>
+            <a href="project-detail.html?id=trustable" class="project-read-more">
+              Read more →
+            </a>
+          </div>
+
+          <!-- Project 6: Algo Project -->
           <div class="project-card" onclick="window.location.href='project-detail.html?id=algo'">
             <div class="project-image-wrapper"
               onclick="event.stopPropagation(); openImageLightbox('media/output/AlgoProjectOutput.png', 'Diverse Strings – Max Hamming Distance in a Σ-DAG');">
@@ -889,7 +917,7 @@
             </a>
           </div>
 
-          <!-- Project 5: ICAN ERP -->
+          <!-- Project 7: ICAN ERP -->
           <div class="project-card" onclick="window.location.href='project-detail.html?id=ican'">
             <div class="project-image-wrapper"
               onclick="event.stopPropagation(); openImageLightbox('media/Ican_Snap.png', 'ICAN ERP');">
@@ -903,7 +931,7 @@
             </a>
           </div>
 
-          <!-- Project 6: NTB ERP -->
+          <!-- Project 8: NTB ERP -->
           <div class="project-card" onclick="window.location.href='project-detail.html?id=ntb'">
             <div class="project-image-wrapper"
               onclick="event.stopPropagation(); openImageLightbox('media/NTB image.jpg', 'NTB ERP');">
@@ -917,7 +945,7 @@
             </a>
           </div>
 
-          <!-- Project 7: Nepal Election Commission ERP -->
+          <!-- Project 9: Nepal Election Commission ERP -->
           <div class="project-card" onclick="window.location.href='project-detail.html?id=election'">
             <div class="project-image-wrapper"
               onclick="event.stopPropagation(); openImageLightbox('media/Nepal_Election_Commission.jpg', 'Nepal Election Commission ERP');">
@@ -925,13 +953,43 @@
             </div>
             <div class="project-year">2022</div>
             <h3 class="project-title">Nepal Election Commission ERP</h3>
-            <p class="project-summary">I helped develop and debug the Nepal Election Commission’s ERP system using C#, .NET, and Oracle.</p>
+            <p class="project-summary">I developed features and resolved issues in the Nepal Election Commission’s ERP system using C#, .NET, and Oracle.</p>
             <a href="project-detail.html?id=election" class="project-read-more">
               Read more →
             </a>
           </div>
 
-          <!-- Project 8: Bike Simulation System -->
+          <!-- Project 10: Employee Management System -->
+          <div class="project-card" onclick="window.location.href='project-detail.html?id=employee'">
+            <div class="project-image-wrapper"
+              onclick="event.stopPropagation(); openImageLightbox('media/Employee_Management_placeholder.svg', 'Employee Management System');">
+              <img src="media/Employee_Management_placeholder.svg" alt="Employee Management System"
+                class="project-image">
+            </div>
+            <div class="project-year">2022</div>
+            <h3 class="project-title">Employee Management System</h3>
+            <p class="project-summary">A full-stack application for managing employee records and qualifications with ASP.NET Core, PostgreSQL, and Knockout.js.</p>
+            <a href="project-detail.html?id=employee" class="project-read-more">
+              Read more →
+            </a>
+          </div>
+
+          <!-- Project 11: Hostel Management System -->
+          <div class="project-card" onclick="window.location.href='project-detail.html?id=hostel'">
+            <div class="project-image-wrapper"
+              onclick="event.stopPropagation(); openImageLightbox('media/Hostel_Management_placeholder.svg', 'Hostel Management System');">
+              <img src="media/Hostel_Management_placeholder.svg" alt="Hostel Management System"
+                class="project-image">
+            </div>
+            <div class="project-year">2020</div>
+            <h3 class="project-title">Hostel Management System</h3>
+            <p class="project-summary">An application for student registration, room allocation, and hostel administration, with separate access for students and staff.</p>
+            <a href="project-detail.html?id=hostel" class="project-read-more">
+              Read more →
+            </a>
+          </div>
+
+          <!-- Project 12: Bike Simulation System -->
           <div class="project-card" onclick="window.location.href='project-detail.html?id=bike'">
             <div class="project-image-wrapper"
               onclick="event.stopPropagation(); openImageLightbox('media/Bike_Snap.png', 'Bike Simulation System');">
@@ -941,36 +999,6 @@
             <h3 class="project-title">Bike Simulation System</h3>
             <p class="project-summary">A 3D bike simulation built with C and OpenGL, with keyboard and mouse controls for movement, steering, and camera views.</p>
             <a href="project-detail.html?id=bike" class="project-read-more">
-              Read more →
-            </a>
-          </div>
-
-          <!-- Project 9: Employee Management System -->
-          <div class="project-card" onclick="window.location.href='project-detail.html?id=employee'">
-            <div class="project-image-wrapper"
-              onclick="event.stopPropagation(); openImageLightbox('media/Employee_Management_placeholder.svg', 'Employee Management System');">
-              <img src="media/Employee_Management_placeholder.svg" alt="Employee Management System"
-                class="project-image">
-            </div>
-            <div class="project-year">2022</div>
-            <h3 class="project-title">Employee Management System</h3>
-            <p class="project-summary">A full-stack learning project for managing employee records and qualifications with ASP.NET Core, PostgreSQL, and Knockout.js.</p>
-            <a href="project-detail.html?id=employee" class="project-read-more">
-              Read more →
-            </a>
-          </div>
-
-          <!-- Project 10: Hostel Management System -->
-          <div class="project-card" onclick="window.location.href='project-detail.html?id=hostel'">
-            <div class="project-image-wrapper"
-              onclick="event.stopPropagation(); openImageLightbox('media/Hostel_Management_placeholder.svg', 'Academic Project (Hostel Management System)');">
-              <img src="media/Hostel_Management_placeholder.svg" alt="Academic Project (Hostel Management System)"
-                class="project-image">
-            </div>
-            <div class="project-year">2020</div>
-            <h3 class="project-title">Academic Project (Hostel Management System)</h3>
-            <p class="project-summary">A course project for student registration, room allocation, and hostel administration, with separate access for students and staff.</p>
-            <a href="project-detail.html?id=hostel" class="project-read-more">
               Read more →
             </a>
           </div>
@@ -1005,13 +1033,13 @@
       agentflow: {
         image: 'media/AgentFlow_AI_Snap.png',
         year: '2026',
-        title: 'AgentFlow AI Assistant Project',
-        description: 'An AI assistant that searches the web, answers questions about uploaded PDFs, and describes images using models hosted on Cloudflare.',
+        title: 'AgentFlow AI Assistant',
+        description: 'An AI assistant that searches the web and answers questions about uploaded documents and images, running entirely on Cloudflare (Workers, Workers AI, Vectorize, and Durable Objects).',
         details: [
           'Built the Worker API and connected it to the chat interface.',
-          'Added tool selection using keyword detection and automatic triggers.',
-          'Built the PDF processing flow: extract text, split it into chunks, create embeddings, and retrieve relevant passages for each question.',
-          'Used Durable Objects to preserve conversation context between messages.'
+          'Implemented an agent loop with native function calling, where the model chooses tools and uses their results in its answer.',
+          'Built the retrieval flow: extract text, split it into chunks, create embeddings, and retrieve relevant passages for each question.',
+          'Scoped every stored document to its chat session, so users can only search and read their own uploads.'
         ],
         link: 'https://github.com/Siwanii/AgentFlow_AI',
         linkText: 'View Code'
@@ -1048,7 +1076,7 @@
         image: 'media/Nepal_Election_Commission.jpg',
         year: '2022',
         title: 'Nepal Election Commission ERP',
-        description: 'I helped develop and debug the Nepal Election Commission’s ERP system using C#, .NET, and Oracle.',
+        description: 'I developed features and resolved issues in the Nepal Election Commission’s ERP system using C#, .NET, and Oracle.',
         details: [
           'Assisted with application development and .NET backend changes.',
           'Helped resolve more than 30 critical bugs before launch through debugging and client support.',
@@ -1074,7 +1102,7 @@
         image: null,
         year: '2022',
         title: 'Employee Management System',
-        description: 'A full-stack learning project for managing employee records and qualifications with ASP.NET Core, PostgreSQL, and Knockout.js.',
+        description: 'A full-stack application for managing employee records and qualifications with ASP.NET Core, PostgreSQL, and Knockout.js.',
         details: [
           'Built the API controllers, data models, database context, and migrations.',
           'Connected the MVC frontend to the API for record creation and updates.',
@@ -1086,8 +1114,8 @@
       hostel: {
         image: null,
         year: '2020',
-        title: 'Academic Project (Hostel Management System)',
-        description: 'A course project for student registration, room allocation, and hostel administration, with separate access for students and staff.',
+        title: 'Hostel Management System',
+        description: 'An application for student registration, room allocation, and hostel administration, with separate access for students and staff.',
         details: [
           'Designed the data relationships for students, rooms, and assignments.',
           'Built registration forms and room allocation logic.',
@@ -1104,35 +1132,35 @@
         details: [
           'Implemented a graph generator with configurable depth, width, and random seed.',
           'Built the brute-force baseline and a dynamic programming solution that tracks two paths together.',
-          'Compared results on dozens of randomly generated graphs and measured execution times for both approaches.'
+          'Ran both approaches on generated graphs of different sizes and measured execution times for each.'
         ],
-        link: 'https://github.com/Siwanii/Algo_Project',
+        link: 'https://github.com/Siwanii/DiverseStringsSigmaDAG',
         linkText: 'View Code'
       },
       llmtest: {
         image: 'media/output/llm_generated_tc_output1.png',
         year: '2026',
         title: 'Autonomous Self-Healing LLM Unit Test Generator',
-        description: 'A Python tool that generates unit tests with a local language model, runs them, and uses error messages to attempt fixes when tests fail.',
+        description: 'A Python tool that generates unit tests with a local language model, runs them, and automatically repairs failing tests using error feedback.',
         details: [
           'Built the flow from extracting Python functions in pyMethods2Test to generating, running, and reviewing tests.',
           'Added error feedback and a retry loop. In the recorded repair evaluation, 25 of 80 initially failing tests were repaired, a 31.25% recovery rate.',
           'Built an AST-based analyzer for 11 edge-case categories and a dashboard for comparing prompting strategies.',
-          'The project’s evaluation covered more than 1,000 test cases and recorded 97.8% syntactic validity. This measures whether generated code parses, not whether its assertions are correct.'
+          'The evaluation covered 136 generated test files (34 functions across 4 prompting strategies), and 133 of them (97.8%) had valid syntax.'
         ],
-        link: 'https://github.com/Siwanii/LLM_Generated_Testcases',
+        link: 'https://github.com/Siwanii/LLM_Test_Generator',
         linkText: 'View Code'
       },
       reposprint: {
         image: 'media/output/RepoSprintOutput/output1.png',
         year: '2026',
         title: 'Intelligent Sprint Analysis (Repo-Sprint)',
-        description: 'A tool that collects GitHub activity and uses 11 local AI agents to review sprint progress, identify risks, and suggest next steps.',
+        description: 'A team project: a tool that collects GitHub activity and uses 11 local AI agents to review sprint progress, identify risks, and suggest next steps.',
         details: [
           'Built the GitHub import flow and stored repository content and embeddings in ChromaDB.',
           'Assigned focused roles to 11 agents and connected their outputs through a shared context.',
           'Retrieved relevant repository passages for agent prompts.',
-          'Connected the FastAPI endpoints to Streamlit views for importing data and reviewing sprint reports.'
+          'Connected the FastAPI endpoints to the web interface for importing data and reviewing sprint reports.'
         ],
         link: 'https://github.com/Siwanii/RepoSprint',
         linkText: 'View Code'
